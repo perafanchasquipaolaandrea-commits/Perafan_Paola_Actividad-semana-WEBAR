@@ -2,82 +2,336 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <title>needmoneyformargiela</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <!-- Model Viewer -->
-  <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+  <title>needmoneyformargiela | Vestido lencero negro</title>
+
+  <!-- MODEL VIEWER -->
+  <script
+    type="module"
+    src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.1.0/model-viewer.min.js">
+  </script>
+
+  <!-- LIBRERÍA PARA EL CÓDIGO QR -->
+  <script
+    src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js">
+  </script>
 
   <style>
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background-color: #ffffff;
-      color: #000000;
-      text-align: center;
+    :root {
+      --fondo: #0a0a0a;
+      --tarjeta: #151515;
+      --texto: #ffffff;
+      --secundario: #bdbdbd;
+      --acento: #ffffff;
+      --promo: #d8ff3e;
     }
 
-    h1 {
-      margin-top: 20px;
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--fondo);
+      color: var(--texto);
+      line-height: 1.5;
+    }
+
+    .contenedor {
+      width: min(1100px, 92%);
+      margin: 0 auto;
+    }
+
+    header {
+      padding: 28px 0;
+      text-align: center;
+      border-bottom: 1px solid #292929;
+    }
+
+    .marca {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: lowercase;
+    }
+
+    main {
+      padding: 45px 0;
+    }
+
+    .producto {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .visor {
+      background: var(--tarjeta);
+      border-radius: 20px;
+      overflow: hidden;
+      min-height: 550px;
+      position: relative;
     }
 
     model-viewer {
       width: 100%;
-      height: 400px;
-      background-color: #f5f5f5;
+      height: 550px;
+      background: #eeeeee;
     }
 
-    .info {
-      padding: 20px;
+    .ar-button {
+      position: absolute;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%);
+      border: none;
+      border-radius: 999px;
+      padding: 14px 24px;
+      background: #000000;
+      color: #ffffff;
+      font-size: 0.95rem;
+      font-weight: bold;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 5px 18px rgba(0, 0, 0, 0.3);
+    }
+
+    .informacion {
+      padding: 10px;
+    }
+
+    .informacion h1 {
+      font-size: clamp(2rem, 5vw, 3.7rem);
+      line-height: 1;
+      margin-bottom: 20px;
+    }
+
+    .descripcion {
+      color: var(--secundario);
+      font-size: 1.05rem;
+      margin-bottom: 28px;
+      max-width: 520px;
+    }
+
+    .beneficios {
+      margin-bottom: 28px;
+      padding-left: 20px;
+      color: #e5e5e5;
+    }
+
+    .beneficios li {
+      margin-bottom: 8px;
     }
 
     .precio {
+      color: #888888;
+      font-size: 1.1rem;
       text-decoration: line-through;
-      color: gray;
+      margin-bottom: 2px;
     }
 
     .promo {
-      color: #e91e63;
-      font-weight: bold;
-      font-size: 20px;
+      color: var(--promo);
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 24px;
     }
 
     .boton {
       display: inline-block;
-      margin-top: 20px;
-      padding: 12px 20px;
-      background-color: #e91e63;
-      color: white;
+      padding: 15px 25px;
+      border-radius: 999px;
+      background: var(--acento);
+      color: #000000;
       text-decoration: none;
-      border-radius: 8px;
+      font-weight: 700;
+      transition: 0.2s ease;
+    }
+
+    .boton:hover {
+      opacity: 0.82;
+      transform: translateY(-2px);
+    }
+
+    .seccion-qr {
+      margin-top: 60px;
+      padding: 35px;
+      background: var(--tarjeta);
+      border-radius: 20px;
+      text-align: center;
+    }
+
+    .seccion-qr h2 {
+      margin-bottom: 10px;
+    }
+
+    .seccion-qr p {
+      color: var(--secundario);
+      margin-bottom: 20px;
+    }
+
+    #qrCode {
+      display: flex;
+      justify-content: center;
+      padding: 15px;
+      width: fit-content;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 10px;
+    }
+
+    footer {
+      color: #777777;
+      text-align: center;
+      padding: 30px 10px;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 800px) {
+      main {
+        padding-top: 25px;
+      }
+
+      .producto {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .visor {
+        min-height: 430px;
+      }
+
+      model-viewer {
+        height: 430px;
+      }
+
+      .informacion {
+        padding: 0;
+      }
+
+      .informacion h1 {
+        font-size: 2.5rem;
+      }
+
+      .boton {
+        width: 100%;
+        text-align: center;
+      }
+
+      .seccion-qr {
+        padding: 25px 15px;
+      }
     }
   </style>
 </head>
 
 <body>
 
-  <h1>needmoneyformargiela</h1>
+  <header>
+    <div class="contenedor">
+      <p class="marca">needmoneyformargiela</p>
+    </div>
+  </header>
 
-  <model-viewer 
-    src="modelo.glb" 
-    alt="Vestido lencero negro"
-    auto-rotate 
-    camera-controls 
-    ar 
-    ar-modes="webxr scene-viewer quick-look">
-  </model-viewer>
+  <main class="contenedor">
 
-  <div class="info">
-    <h2>Vestido lencero corto negro</h2>
-    <p>Vestido lencero negro de estética minimalista, ideal para looks nocturnos con un toque vintage y sofisticado.</p>
+    <section class="producto">
 
-    <p class="precio">$60.000 COP</p>
-    <p class="promo">$42.000 COP</p>
+      <!-- VISOR 3D Y REALIDAD AUMENTADA -->
+      <div class="visor">
 
-    <a class="boton" href="https://www.instagram.com/needmoneyformargielaa/" target="_blank">
-      Escríbenos por Instagram
-    </a>
-  </div>
+        <model-viewer
+          src="modelo.glb"
+          alt="Modelo tridimensional del vestido lencero corto negro"
+          ar
+          ar-modes="webxr scene-viewer quick-look"
+          ar-placement="floor"
+          ar-scale="auto"
+          camera-controls
+          auto-rotate
+          shadow-intensity="1.2"
+          exposure="1"
+          touch-action="pan-y">
+
+          <button
+            class="ar-button"
+            slot="ar-button"
+            type="button">
+            Ver en mi espacio
+          </button>
+
+        </model-viewer>
+
+      </div>
+
+      <!-- INFORMACIÓN COMERCIAL -->
+      <div class="informacion">
+
+        <h1>Vestido lencero corto negro</h1>
+
+        <p class="descripcion">
+          Vestido lencero negro de estética minimalista,
+          ideal para looks nocturnos con un toque vintage
+          y sofisticado.
+        </p>
+
+        <ul class="beneficios">
+          <li>Estética minimalista y versátil.</li>
+          <li>Ideal para looks nocturnos.</li>
+          <li>Visualízalo en 3D antes de comprar.</li>
+          <li>Pruébalo en realidad aumentada desde un celular compatible.</li>
+        </ul>
+
+        <p class="precio">$60.000 COP</p>
+        <p class="promo">$42.000 COP</p>
+
+        <a
+          class="boton"
+          href="https://www.instagram.com/needmoneyformargielaa/"
+          target="_blank"
+          rel="noopener noreferrer">
+          Escríbenos por Instagram
+        </a>
+
+      </div>
+
+    </section>
+
+    <!-- CÓDIGO QR -->
+    <section class="seccion-qr">
+
+      <h2>Visualízalo desde tu celular</h2>
+
+      <p>
+        Escanea el código QR para abrir esta experiencia
+        y probar el modelo en realidad aumentada.
+      </p>
+
+      <div id="qrCode"></div>
+
+    </section>
+
+  </main>
+
+  <footer>
+    <p>
+      needmoneyformargiela · Experiencia WebAR
+    </p>
+  </footer>
+
+  <!-- GENERACIÓN AUTOMÁTICA DEL QR -->
+  <script>
+    new QRCode(document.querySelector("#qrCode"), {
+      text: window.location.href,
+      width: 180,
+      height: 180,
+      correctLevel: QRCode.CorrectLevel.H
+    });
+  </script>
 
 </body>
 </html>
